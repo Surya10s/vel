@@ -1,0 +1,363 @@
+/*
+ * scene.css
+ * Global styles for the VetriVel scene.
+ * Importing fonts here (not in component) means the <style> tag
+ * is injected once by Next.js, not re-created on every render.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap');
+
+/* ── Reset ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow: hidden;
+  height: 100%;
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── CSS custom properties (design tokens) ──────────────────────────────── */
+:root {
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --color-bg: #0d0d0d;
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-text: #f5f0e8;
+  --color-text-dim: rgba(245, 240, 232, 0.7);
+  --color-text-muted: rgba(245, 240, 232, 0.3);
+  --color-grid: rgba(255, 255, 255, 0.03);
+  --radius-card: 10px;
+  --transition-color: color 0.4s ease;
+}
+
+/* ── Scene root ─────────────────────────────────────────────────────────── */
+.scene-root {
+  width: 100%;
+  height: 100svh;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* ── Grid background (pure CSS — zero JS) ───────────────────────────────── */
+.scene-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Canvas ─────────────────────────────────────────────────────────────── */
+.scene-canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+/* ── Glow overlay ───────────────────────────────────────────────────────── */
+.scene-glow {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(300px, 50vw, 600px);
+  height: 200px;
+  filter: blur(30px);
+  /* background is set via inline style (dynamic accent color) */
+}
+
+/* ── Flash overlay ──────────────────────────────────────────────────────── */
+.scene-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* ── Progress bar ───────────────────────────────────────────────────────── */
+.progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-fill {
+  height: 100%;
+}
+
+/* ── Ghost watermark ────────────────────────────────────────────────────── */
+.scene-watermark {
+  position: absolute;
+  bottom: 32px;
+  left: 40px;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 9vw, 7rem);
+  color: rgba(255, 255, 255, 0.03);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+/* ── Section counter ────────────────────────────────────────────────────── */
+.scene-counter {
+  position: absolute;
+  z-index: 50;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  bottom: clamp(8px, 2vw, 32px);
+  right: clamp(16px, 6vw, 80px);
+}
+
+/* ── Navbar ─────────────────────────────────────────────────────────────── */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(12px, 2vw, 24px) clamp(16px, 4vw, 40px);
+}
+
+.navbar-logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  color: var(--color-text);
+  letter-spacing: 0.06em;
+}
+
+.navbar-links {
+  display: flex;
+  gap: clamp(12px, 3vw, 32px);
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 1vw, 0.8rem);
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  transition: var(--transition-color);
+  padding: 4px 0;
+  position: relative;
+}
+
+/* ── Nav dots sidebar ───────────────────────────────────────────────────── */
+.nav-dots {
+  position: absolute;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nav-dot-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Section content panel ──────────────────────────────────────────────── */
+.section-panel {
+  position: absolute;
+  left: clamp(16px, 5vw, 80px);
+  top: 15%;
+  transform: translateY(-50%);
+  max-width: min(420px, 48vw);
+  z-index: 20;
+  pointer-events: none;
+  user-select: none;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  letter-spacing: 0.25em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  line-height: 0.95;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  white-space: pre-line;
+  font-family: var(--font-display);
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.4);
+  font-size: clamp(2.2rem, 6vw, 6.5rem);
+}
+
+.section-divider {
+  height: 3px;
+  width: 80px;
+  transform-origin: left;
+  margin: 20px 0;
+  border-radius: 2px;
+}
+
+.section-body {
+  font-family: var(--font-body);
+  color: var(--color-text-dim);
+  font-weight: 400;
+  line-height: 1.6;
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  max-width: 380px;
+}
+
+.section-cta {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 12px 28px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: background 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+}
+
+/* ── Right panel (product grid / fleet / contact) ───────────────────────── */
+.right-panel {
+  position: absolute;
+  z-index: 20;
+  font-family: var(--font-body);
+}
+
+.right-panel--product-desktop {
+  right: clamp(8px, 4vw, 48px);
+  top: 27%;
+  transform: translateY(-50%);
+  max-width: 55vw;
+}
+
+.right-panel--product-mobile {
+  bottom: 64px;
+  left: 0;
+  right: 0;
+  padding: 0 12px;
+}
+
+.right-panel--fleet-desktop {
+  right: clamp(8px, 5vw, 80px);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 580px;
+}
+
+.right-panel--fleet-mobile {
+  bottom: 72px;
+  left: 5%;
+  width: 90%;
+}
+
+.right-panel--contact-desktop {
+  right: clamp(8px, 4vw, 56px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.right-panel--contact-mobile {
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.product-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-card img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.product-card__title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+  margin-top: 8px;
+}
+
+.fleet-stat {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(245, 240, 232, 0.75);
+  margin-bottom: 12px;
+}
+
+/* ── Hold indicator ─────────────────────────────────────────────────────── */
+.hold-indicator {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+}
